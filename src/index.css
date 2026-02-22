@@ -1,0 +1,100 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    /* Si usas la config que te pongo abajo, estas clases funcionarán perfecto */
+    @apply bg-background-primary text-copy-primary font-sans leading-relaxed overflow-x-hidden;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    @apply font-display text-copy-primary;
+  }
+
+  h1 {
+    @apply text-4xl md:text-[56px] xl:text-[76px] font-extrabold leading-[1.1] tracking-[-0.02em];
+  }
+
+  h2 {
+    @apply text-3xl md:text-5xl font-bold leading-[1.2] tracking-[-0.01em];
+  }
+
+  h3 {
+    @apply text-2xl font-semibold leading-[1.3];
+  }
+
+  /* Movido aquí para consistencia */
+  input:focus,
+  textarea:focus {
+    @apply outline-none border-info bg-black/80 !important;
+    box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.2);
+  }
+}
+
+@layer utilities {
+  .text-gradient {
+    background: linear-gradient(to right, #ffffff, #a1a1aa);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .glass-card {
+    background: linear-gradient(135deg,
+        rgba(59, 130, 246, 0.08) 0%,
+        rgba(59, 130, 246, 0.04) 50%,
+        rgba(59, 130, 246, 0.08) 100%);
+    backdrop-filter: blur(24px) saturate(180%);
+    -webkit-backdrop-filter: blur(24px) saturate(180%);
+    border: 1px solid rgba(59, 130, 246, 0.15);
+    @apply rounded-3xl p-8 transition-transform duration-300;
+  }
+
+  .glass-card:hover {
+    @apply translate-y-[-4px];
+    border-color: rgba(59, 130, 246, 0.35);
+    box-shadow: 0 25px 50px -12px rgba(59, 130, 246, 0.35);
+  }
+
+  /* Clases de animación y máscaras dentro de utilities */
+  .scroll-reveal {
+    @apply opacity-0 translate-y-[30px] transition-all duration-[0.8s];
+    transition-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .scroll-reveal.revealed {
+    @apply opacity-100 translate-y-0;
+  }
+
+  .sphere-mask {
+    mask-image: radial-gradient(circle, black 60%, transparent 100%);
+    -webkit-mask-image: radial-gradient(circle, black 60%, transparent 100%);
+  }
+}
+
+/* Estas clases de lógica compleja se mantienen fuera o en components */
+.flip-card-inner {
+  transition: transform 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+  transform-style: preserve-3d;
+}
+
+.group:hover .flip-card-inner,
+.flipped .flip-card-inner {
+  transform: rotateY(180deg);
+}
+
+.flip-card-front,
+.flip-card-back {
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+}
+
+.flip-card-back {
+  transform: rotateY(180deg);
+}
