@@ -85,6 +85,60 @@ react-ai-agent-automation/
     npm run dev
     ```
 
+# 🐳 Docker Strategy: Multi-Stage Build & Orchestration
+
+Este documento describe la arquitectura de contenedores implementada para **NexoraAI-React**, enfocada en la escalabilidad, seguridad y optimización de recursos en entornos de producción.
+
+---
+
+## 🏗️ Arquitectura de Construcción (Multi-Stage)
+
+Para optimizar el peso de la imagen final y proteger el código fuente, se ha implementado un proceso de construcción en dos etapas dentro del `Dockerfile`:
+
+### 1. Etapa de Build (Entorno de Compilación)
+* **Base:** `node:18-alpine`
+* **Función:** Instalación de dependencias y compilación del código fuente.
+* **Inyección de Variables:** Se utilizan `ARG` y `ENV` para inyectar `VITE_N8N_WEBHOOK_URL` en tiempo de compilación. Esto es mandatorio ya que Vite "quema" las variables de entorno en el bundle estático de la SPA.
+
+### 2. Etapa de Producción (Servidor Web)
+* **Base:** `nginx:stable-alpine`
+* **Función:** Servir los archivos estáticos generados (`/dist`).
+* **Optimización:** Se eliminan todas las dependencias de Node.js, herramientas de build y código fuente, resultando en una imagen final ~80% más ligera y segura.
+
+---
+
+## 🚦 Configuración de Nginx (SPA-Ready)
+
+Se incluye un archivo `nginx.conf` personalizado para gestionar el comportamiento de una Single Page Application (SPA):
+
+* **Fallback Routing:** Implementación de `try_files $uri $uri/ /index.html;`. Esto garantiza que las rutas gestionadas por `react-router` sean accesibles directamente desde la barra de direcciones o mediante actualizaciones (F5), evitando errores 404 del servidor.
+
+---
+
+## 🛠️ Orquestación con Docker Compose
+
+El archivo `docker-compose.yml` actúa como el orquestador del ecosistema, facilitando la portabilidad entre entornos (Local, AWS, GCP):
+
+* **Build Context & Args:** Sincroniza las variables del archivo `.env` del host con el proceso de construcción del contenedor.
+* **Network Isolation:** Crea una red tipo bridge (`nexora_network`) para aislar el tráfico del frontend y permitir futuras integraciones con contenedores de backend (n8n self-hosted o bases de datos) mediante resolución de nombres interna.
+* **Política de Reinicio:** `restart: always` garantiza la recuperación automática del servicio ante fallos del sistema o reinicios de la instancia.
+
+---
+
+## 🚀 Guía de Operaciones Rápidas
+
+| Acción | Comando |
+| :--- | :--- |
+| **Desplegar / Actualizar** | `docker-compose up --build -d` |
+| **Detener Servicio** | `docker-compose down` |
+| **Logs en Tiempo Real** | `docker logs -f nexora_frontend` |
+| **Limpiar Imágenes Huérfanas** | `docker image prune -f` |
+
+---
+
+> **Nota de Seguridad:** El archivo `.env` está excluido del control de versiones mediante `.gitignore`. Para despliegues en nuevas instancias, es necesario crear el archivo basándose en `.env.example`.
+
+
 ## 🔐 Seguridad y Privacidad
 Este proyecto utiliza variables de entorno para proteger los endpoints de n8n. El archivo `.env` está incluido en el `.gitignore` para evitar la exposición pública de infraestructuras de backend.
 

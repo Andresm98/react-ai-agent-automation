@@ -2,6 +2,8 @@
 
 Este repositorio contiene un flujo de trabajo (workflow) para **n8n** diseñado para capturar datos enviados a través de un Webhook (desde aplicaciones en React, Vue, formularios HTML o herramientas No-Code) y registrarlos automáticamente en una hoja de cálculo de **Google Sheets**.
 
+![Nexora AI Hero Concept](n8n.png)
+
 ## 📋 Requisitos Previos
 
 * **n8n** (Instancia propia o Cloud).
