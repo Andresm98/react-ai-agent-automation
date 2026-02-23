@@ -1,13 +1,14 @@
 import { useState } from 'react';
 import { useIntersectionObserver } from '../../hooks/useIntersectionObserver';
-import { submitContactForm } from '../../services/api';
 import { GlassCard } from '../ui/GlassCard';
 import { Button } from '../ui/Button';
+import { useChat } from '../../context/ChatContext';
 
 export function Contact() {
     const [ref, inView] = useIntersectionObserver();
     const [loading, setLoading] = useState(false);
     const [status, setStatus] = useState(null); // { type: 'success' | 'error', text: '' }
+    const { startConversation } = useChat();
 
     const handleSubmit = async (e) => {
         e.preventDefault();
@@ -24,11 +25,11 @@ export function Contact() {
         };
 
         try {
-            await submitContactForm(data);
-            setStatus({ type: 'success', text: '¡Mensaje enviado correctamente! Nos pondremos en contacto pronto.' });
+            await startConversation(data);
+            setStatus({ type: 'success', text: '¡Mensaje enviado! El chatbot de Nexora AI te responderá en breve.' });
             e.target.reset();
         } catch (err) {
-            setStatus({ type: 'error', text: 'Hubo un error al enviar el mensaje. Por favor, intenta de nuevo más tarde.' });
+            setStatus({ type: 'error', text: 'Hubo un error al iniciar el soporte. Por favor, intenta de nuevo.' });
         } finally {
             setLoading(false);
         }

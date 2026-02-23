@@ -1,87 +1,92 @@
-# Nexora AI - Plataforma Web React (Single Page Application)
+# Nexora AI - react-ai-agent-automation
 
 ![Nexora AI Hero Concept](public/images/hero_visual.png)
 
-## 📌 Descripción del Proyecto
-Esta es la versión oficial y escalable en **React JS** de la Landing Page de **Nexora AI**. La aplicación es una Single Page Application (SPA) orientada a la conversión y captación de leads B2B dentro del sector de Inteligencia Artificial ("Next-Generation AI Intelligence").
+## 📌 Visión del Proyecto
+**Nexora AI** es una plataforma de vanguardia desarrollada bajo el repositorio `Andresm98/react-ai-agent-automation`. Representa un ecosistema híbrido que fusiona un **Frontend High-End (React)** con la potencia de la **Orquestación de Procesos (n8n)** y **Modelos de Lenguaje de Gran Escala (Google Gemini)**.
 
-El diseño está construido bajo el paradigma **Dark Luxury Tech**, incorporando interactividad rica mediante **Tailwind CSS**, micro-interacciones, efectos 3D y componentes fluidos "Glassmorphism" que transmiten un aspecto premium y corporativo.
+A diferencia de una landing page convencional, esta aplicación implementa un **Agente de IA Autónomo** capaz de realizar captación de leads, persistencia de datos en tiempo real y soporte conversacional inteligente con reconocimiento de contexto y personalización dinámica.
 
-## ✨ Características UX/UI y Funcionalidades Principales
 
-### 1. Sistema de Diseño (Design System)
-* **Paleta de Colores:** Tema oscuro principal (`#000000` / `#09090B`) contrastado con el color primario **Azul Eléctrico (`#3B82F6`)**.
-* **Tipografía:** Combinación de `Plus Jakarta Sans` para titulares (fuerza y peso moderno), `Inter` para legibilidad general y `JetBrains Mono` para la visualización de bloques de código y métricas.
-* **Componentes UI (Atomic Design):** Botones con animaciones pulsantes (`animate-pulse-glow`), tarjetas con efecto cristal (`GlassCard`) y un Navbar adaptable y responsive.
 
-### 2. Animaciones y Micro-interacciones
-* **Scroll Reveals Asíncronos:** Los elementos de la página aparecen flotando desde abajo hacia su posición natural conforme el usuario hace scroll, gracias a un `IntersectionObserver` reescrito como React Hook (`useIntersectionObserver`).
-* **Sistema de Partículas 3D:** Un fondo dinámico y sutil de partículas flotantes construido con el hook `useParticleSystem`.
-* **Métricas Vivas:** Contadores automáticos que incrementan del valor `0` hasta el valor real (Ej: "System Uptime: 99.99%", "API Response: 45ms") controlados por `useAnimatedCounter`.
-* **Hero Section Interactivo:** Visual core y esfera animada rotando en el eje (`animate-float`).
-* **Flip Cards (Servicios):** Tarjetas de servicios iterables que muestran capacidades (Machine Learning, NLP, etc.) reaccionando al cursor/touch en móvil y desktop (`Services > Features.jsx`).
+## 🧠 Arquitectura de Inteligencia (Agentic Workflow)
+El sistema opera bajo una arquitectura agéntica de tres capas diseñada para la escalabilidad:
 
-### 3. Integración Backend (n8n Webhook)
-* **`Contact.jsx`**: Un formulario de contacto para captación de clientes.
-* Maneja sus propios estados reactivos de envío y errores (`loading`, `status`).
-* Se comunica asíncronamente vía servicio limpio en `src/services/api.js` hacia un **Webhook de Automatización n8n** para volcar directamente el payload transaccional (`nombre`, `email`, `teléfono`, `mensaje`, `acepta_privacidad`) en formato JSON.
+1.  **Capa de Interacción (React SPA):** Interfaz premium *Dark Luxury* que gestiona la sesión del usuario, captura intenciones y mantiene una comunicación asíncrona mediante Hooks personalizados.
+2.  **Capa de Orquestación (n8n Middleware):** El "sistema nervioso" central que recibe el payload, gestiona la lógica de negocio, actualiza la base de datos en **Google Sheets** y rutea la consulta hacia el modelo de lenguaje.
+3.  **Capa de Inferencia (Gemini AI):** Procesamiento de lenguaje natural que genera respuestas dinámicas con formato Markdown, adaptándose a la identidad del usuario capturada en el flujo.
 
-## 🏗️ Arquitectura de Código (React Vite + Tailwind CSS)
+## ✨ Características Enterprise
 
-El proyecto promueve los principios **SOLID**, modularizando lógicas complejas de la UI para mantener el escalado del negocio ágil.
+### 🤖 Chatbot AI con Reconocimiento de Contexto
+* **Identidad Dinámica:** El agente identifica al usuario por su nombre tras la captura inicial (ej: "¡Hola Santiago!"), personalizando toda la experiencia de soporte.
+* **Renderizado Markdown:** Soporte completo para negritas, listas y estructuras de datos en las respuestas de la IA mediante `react-markdown`.
+* **UI Premium:** Interfaz de chat flotante con efectos de *Glassmorphism*, fondos con desenfoque (`backdrop-blur`) y animaciones fluidas.
 
-### Estructura
+### ⚡ Automatización de Leads y Datos
+* **Persistencia Sincronizada:** Registro automático de prospectos en una hoja de cálculo a través de la API de Google Sheets.
+* **Webhook Handshaking:** Protocolo de respuesta síncrona mediante el nodo `Respond to Webhook` de n8n, eliminando latencias en la UI.
+
+
+
+## 🏗️ Estructura del Ecosistema
+
 ```text
-NexoraAI-React/
-├── public/                 # Recursos estáticos
-│   └── images/             # Imágenes core renderizadas
+react-ai-agent-automation/
+├── automation/             # Workflow de n8n (JSON anonimizado para importación)
+├── public/                 # Assets estáticos y recursos visuales
 ├── src/
 │   ├── components/
-│   │   ├── home/           # Secciones lógicas orientadas a la vista principal
-│   │   │   ├── CallToAction.jsx
-│   │   │   ├── Contact.jsx
-│   │   │   ├── Features.jsx
-│   │   │   ├── Hero.jsx
-│   │   │   ├── Integration.jsx
-│   │   │   └── SocialProof.jsx
-│   │   ├── layout/         # Componentes transversales
-│   │   │   ├── Footer.jsx
-│   │   │   └── Navbar.jsx
-│   │   └── ui/             # Diseño base y Core UI abstractions
-│   │       ├── Button.jsx
-│   │       └── GlassCard.jsx
-│   ├── hooks/              # Comportamiento Reactivo puro
-│   │   ├── useAnimatedCounter.js
-│   │   ├── useIntersectionObserver.js
-│   │   └── useParticleSystem.js
-│   ├── services/           # Lógica y llamadas a API HTTP
-│   │   └── api.js
-│   ├── App.jsx             # Layout centralizador
-│   ├── main.jsx            # Entry point y Router provider
-│   └── index.css           # Custom utilities y globals extendidos para Tailwind
-├── tailwind.config.js      # Theming completo y animaciones compiladas
-└── vite.config.js          # Compilador rápido
+│   │   ├── ai/             # Core del Agente de IA (ChatBot, MessageBubble)
+│   │   ├── home/           # Secciones lógicas de la SPA
+│   │   └── ui/             # Abstracciones de diseño (GlassCard, Buttons)
+│   ├── hooks/              # Hooks reactivos (useChatLogic, useIntersection)
+│   ├── services/           # Lógica de comunicación con el Webhook (api.js)
+│   └── App.jsx             # Punto de entrada y gestión de layout
+├── .env.example            # Plantilla de variables de entorno (Seguridad)
+└── tailwind.config.js      # Configuración del Design System Dark Luxury
 ```
 
-## 🚀 Despliegue Lógicol y Scripts (Cómo correr)
+## 🛠️ Stack Tecnológico
 
-Asegúrate de tener un entorno `Node.js` reciente válido.
+| Tecnología | Rol en el Ecosistema |
+| :--- | :--- |
+| **React 18 + Vite** | Framework de Frontend de alto rendimiento. |
+| **n8n** | Orquestador de flujos y motor de automatización. |
+| **Google Gemini Pro** | LLM para generación de respuestas inteligentes. |
+| **Tailwind CSS** | Estilizado Dark Luxury y Glassmorphism. |
+| **Framer Motion** | Animaciones de interfaz y micro-interacciones. |
+| **Google Sheets API** | Base de datos persistente para gestión de leads. |
 
-**1. Instalar dependencias**
-```bash
-npm install
-```
+## 🚀 Instalación y Configuración
 
-**2. Levantar el entorno local**
-```bash
-npm run dev
-```
+### 1. Preparación del Backend (n8n)
+* Importa el archivo JSON ubicado en la carpeta `/automation` a tu instancia de n8n.
+* Configura tus credenciales para los nodos de **Google Sheets** y **Google Gemini**.
+* Asegúrate de que el nodo Webhook esté en modo **"Production"** o usa la URL de **"Test"** para pruebas iniciales.
 
-**3. Compilar para Producción**
-```bash
-npm run build
-```
-*(El empaquetado final quedará minificado y optimizado con sus assets estáticos listos en el folder `/dist`)*.
+### 2. Configuración del Frontend (React)
+1.  **Clonar el repositorio:**
+    ```bash
+    git clone [https://github.com/Andresm98/react-ai-agent-automation.git](https://github.com/Andresm98/react-ai-agent-automation.git)
+    cd react-ai-agent-automation
+    ```
+2.  **Instalar dependencias:**
+    ```bash
+    npm install
+    ```
+3.  **Configurar variables de entorno:**
+    Renombra el archivo `.env.example` a `.env` y pega tu URL de Webhook:
+    ```env
+    VITE_N8N_WEBHOOK_URL=[https://tu-instancia.n8n.cloud/webhook/tu-path-id](https://tu-instancia.n8n.cloud/webhook/tu-path-id)
+    ```
+4.  **Iniciar la aplicación:**
+    ```bash
+    npm run dev
+    ```
+
+## 🔐 Seguridad y Privacidad
+Este proyecto utiliza variables de entorno para proteger los endpoints de n8n. El archivo `.env` está incluido en el `.gitignore` para evitar la exposición pública de infraestructuras de backend.
 
 ---
-*Desarrollado bajo una arquitectura Premium Frontend.*
+*Desarrollado bajo una arquitectura de Agentes Autónomos por **Andresm98 - Nexora AI Architect**.*

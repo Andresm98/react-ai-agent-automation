@@ -7,6 +7,8 @@ import { Integration } from './components/home/Integration';
 import { Contact } from './components/home/Contact';
 import { CallToAction } from './components/home/CallToAction';
 import { useParticleSystem } from './hooks/useParticleSystem';
+import { ChatProvider } from './context/ChatContext';
+import { ChatWidget } from './components/chat/ChatWidget';
 
 function Layout({ children }) {
   const particles = useParticleSystem(50);
@@ -41,19 +43,22 @@ function Layout({ children }) {
       </main>
 
       <Footer />
+      <ChatWidget />
     </>
   );
 }
 
 export default function App() {
   return (
-    <Layout>
-      <Hero />
-      <SocialProof />
-      <Features />
-      <Integration />
-      <Contact />
-      <CallToAction />
-    </Layout>
+    <ChatProvider>
+      <Layout>
+        <Hero />
+        <SocialProof />
+        <Features />
+        <Integration />
+        <Contact />
+        <CallToAction />
+      </Layout>
+    </ChatProvider>
   );
 }

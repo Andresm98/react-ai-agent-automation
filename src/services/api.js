@@ -1,7 +1,6 @@
-export const submitContactForm = async (data) => {
-    const webhookUrl = 'https://anaxapeiron.app.n8n.cloud/webhook/path-configuration-2202026';
+export const sendMessageToWebhook = async (data) => {
+    const webhookUrl = import.meta.env.VITE_N8N_WEBHOOK_URL;
 
-    // Abstracting network request
     const response = await fetch(webhookUrl, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
@@ -11,5 +10,13 @@ export const submitContactForm = async (data) => {
     if (!response.ok) {
         throw new Error('Network format failure');
     }
-    return true;
+
+    // Parse to get { respuesta: "..." }
+    const responseData = await response.json();
+    return responseData;
+};
+
+// Backwards compatibility for Contact form
+export const submitContactForm = async (data) => {
+    return sendMessageToWebhook(data);
 };
